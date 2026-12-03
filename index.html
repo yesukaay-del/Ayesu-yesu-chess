@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Official chess profile of Ayesu Yesu, a competitive chess player from Ghana.">
+<title>Ayesu Yesu | Chess Player</title>
+<style>
+:root{--navy:#0b1d36;--navy2:#132d50;--blue:#dce8f5;--ink:#172337;--muted:#637187;--paper:#f5f8fc;--white:#fff;--line:#dce4ee}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:white;padding:22px max(6vw,22px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.08em}.nav a{color:#dce8f5;text-decoration:none;margin-left:20px;font-size:.94rem}
+.hero{background:linear-gradient(130deg,var(--navy),var(--navy2));color:white;padding:80px max(6vw,22px) 76px;display:grid;grid-template-columns:1.5fr .8fr;gap:40px;align-items:center}
+.eyebrow{color:#b9cde4;text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:700}
+h1{font-size:clamp(2.8rem,7vw,5.7rem);line-height:1.02;margin:14px 0 18px;letter-spacing:-.055em}
+.tagline{font-size:1.25rem;color:#dce8f5;max-width:600px}.hero-note{margin-top:26px;color:#b9cde4;font-size:.94rem}
+.portrait{border:1px solid #58708d;border-radius:22px;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#c6d5e6;background:rgba(255,255,255,.05);overflow:hidden}
+.portrait img{width:100%;height:100%;max-height:360px;object-fit:cover;border-radius:14px}.portrait span{font-size:.9rem}
+main{max-width:1100px;margin:auto;padding:54px 22px}.section{margin-bottom:52px}.section h2{font-size:1.65rem;color:var(--navy);margin:0 0 18px}.intro{max-width:760px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}.card small{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}.card strong{display:block;color:var(--navy);font-size:1.3rem;margin-top:6px}
+.links{display:flex;flex-wrap:wrap;gap:12px}.links a,.button{display:inline-block;text-decoration:none;background:var(--navy);color:white;padding:11px 17px;border-radius:9px;font-weight:650}.links a.secondary{background:white;color:var(--navy);border:1px solid var(--line)}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:24px}.panel h3{margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted)}
+footer{background:var(--navy);color:#c6d5e6;padding:28px max(6vw,22px);font-size:.9rem}footer a{color:white}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:56px}.portrait{min-height:210px}.cards{grid-template-columns:1fr}.columns{grid-template-columns:1fr}.nav a{margin-left:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand">AYESU YESU</div><nav class="nav"><a href="#profile">Profile</a><a href="#chess">Chess</a><a href="#journey">Journey</a></nav></header>
+<section class="hero">
+ <div><div class="eyebrow" id="location">Competitive Chess Player · Ghana</div><h1 id="name">Ayesu Yesu</h1><div class="tagline" id="tagline">To take or not, that's the question.</div><div class="hero-note">A growing chess journey, built one move at a time.</div></div>
+ <div class="portrait" id="portrait"><span>Profile photograph<br><small>Photo to be added</small></span></div>
+</section>
+<main>
+<section class="section" id="profile"><h2>Player profile</h2><p class="intro" id="bio">A competitive chess player from Ghana, developing a record through study, practice and tournament play. This profile will grow as new milestones are achieved.</p>
+<div class="cards">
+ <div class="card"><small>FIDE ID</small><strong id="fide">12604704</strong></div>
+ <div class="card"><small>FIDE rating</small><strong id="rating">Unrated</strong></div>
+ <div class="card"><small>Chess title</small><strong id="title">No official title</strong></div>
+</div></section>
+<section class="section" id="chess"><h2>Find me online</h2><p class="intro">Follow my chess activity and view my player profiles.</p><div class="links" id="links"></div></section>
+<section class="section" id="journey"><h2>Chess journey</h2><div class="columns">
+ <div class="panel"><h3>About my chess</h3><p class="muted" id="category">Competitive player · Started playing in 2025</p><p id="vision">Become a recognised chess player in Ghana and internationally.</p></div>
+ <div class="panel"><h3>Achievements & tournaments</h3><p class="muted" id="achievements">Tournament results and achievements will be added here as they are confirmed.</p></div>
+</div></section>
+<section class="section"><h2>Contact & updates</h2><p class="intro">This profile is being developed. Public social links and verified chess milestones will be added here when available.</p></section>
+</main>
+<footer>© <span id="year"></span> Ayesu Yesu · Chess profile · Ghana</footer>
+<script>
+const fallback = {
+"displayName":"Ayesu Yesu","country":"Ghana","city":"","tagline":"To take or not, that's the question.","fideId":"12604704","rating":"Unrated","title":"No official title","category":"Competitive player","started":"2025","vision":"Become a recognised chess player in Ghana and internationally.","bio":"","chesscom":"https://www.chess.com/member/Be_like_Ayesu","lichess":"https://lichess.org/@/yesukaay","fideLink":"https://share.google/TGntYNIbYyJ7046K6","instagram":"","youtube":"","events":"","awards":"","photo":""};
+fetch("profile.json").then(r=>r.ok?r.json():fallback).catch(()=>fallback).then(p=>{
+ const val=(x,d="")=>x||d;
+ document.title=val(p.displayName,"Ayesu Yesu")+" | Chess Player";
+ document.getElementById("name").textContent=val(p.displayName,fallback.displayName);
+ document.getElementById("tagline").textContent=val(p.tagline,fallback.tagline);
+ document.getElementById("location").textContent=[p.category||"Competitive Chess Player",p.city,p.country||"Ghana"].filter(Boolean).join(" · ");
+ document.getElementById("bio").textContent=val(p.bio,"A competitive chess player from Ghana, developing a record through study, practice and tournament play. This profile will grow as new milestones are achieved.");
+ document.getElementById("fide").textContent=val(p.fideId,"—");
+ document.getElementById("rating").textContent=val(p.rating,"Unrated");
+ document.getElementById("title").textContent=val(p.title,"No official title");
+ document.getElementById("category").textContent=val(p.category,"Competitive player")+" · Started playing in "+val(p.started,"—");
+ document.getElementById("vision").textContent=val(p.vision,"");
+ document.getElementById("achievements").textContent=[p.events,p.awards,p.best].filter(Boolean).join(" · ")||"Tournament results and achievements will be added here as they are confirmed.";
+ const items=[["Chess.com",p.chesscom],["Lichess",p.lichess],["FIDE profile",p.fideLink],["Instagram",p.instagram],["YouTube",p.youtube]].filter(x=>x[1]);
+ document.getElementById("links").innerHTML=items.map((x,i)=>`<a ${i>0?'class="secondary"':''} href="${x[1]}" target="_blank" rel="noopener noreferrer">${x[0]}</a>`).join("");
+ if(p.photo){document.getElementById("portrait").innerHTML=`<img src="${p.photo}" alt="Portrait of ${val(p.displayName,"Ayesu Yesu")}">`;}
+ document.getElementById("year").textContent=new Date().getFullYear();
+});
+</script>
+</body></html>
